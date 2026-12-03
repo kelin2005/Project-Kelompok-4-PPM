@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block judul %}Informasi Hasil{% endblock %}
+{% block isi %}
+<small class="atas">PERFORMA &amp; STANDAR ACUAN</small>
+<h1>Informasi Hasil &amp; Pemodelan</h1>
+<div class="baris"><h2>Perbandingan Akurasi Model</h2><small>Data uji 20% ({{ info.n_uji }} sampel)</small></div>
+<div class="dua">
+  {% for n in ['random_forest', 'decision_tree'] %}{% set m = info.model[n] %}
+  <div class="kartu model {{ 'unggul' if n == 'random_forest' }}">
+    <div class="baris">
+      <div><span class="lencana">{{ 'UTAMA' if n == 'random_forest' else 'PEMBANDING' }}</span>
+        <h3>{{ nama[n] }}</h3>
+        <small>{% if n == 'random_forest' %}Ensemble {{ rf.n_estimators }} Trees{% else %}Single CART, Max Depth {{ dt.max_depth }}{% endif %}</small></div>
+      <div class="skor">{{ '%.1f'|format(m.accuracy * 100) }}%<small class="blok">Akurasi Uji</small></div>
+    </div>
+    <div class="metrik">
+      <div><small>Precision</small><b>{{ '%.1f'|format(m.precision * 100) }}%</b></div>
+      <div><small>Recall</small><b>{{ '%.1f'|format(m.recall * 100) }}%</b></div>
+      <div><small>F1-Score</small><b>{{ '%.3f'|format(m.f1) }}</b></div>
+    </div>
+    {% set c = m.confusion_matrix %}
+    <table class="cm">
+      <caption>Confusion Matrix</caption>
+      <tr><th></th><th>Prediksi Tidak</th><th>Prediksi Layak</th></tr>
+      <tr><th>Aktual Tidak</th><td class="benar">TN {{ c[0][0] }}</td><td>FP {{ c[0][1] }}</td></tr>
+      <tr><th>Aktual Layak</th><td>FN {{ c[1][0] }}</td><td class="benar">TP {{ c[1][1] }}</td></tr>
+    </table>
+  </div>
+  {% endfor %}
+</div>
+<p class="catatan">Pembanding: selalu menebak "tidak layak" sudah menghasilkan akurasi {{ '%.1f'|format(info.akurasi_baseline * 100) }}%.</p>
+{% set r = info.model.random_forest %}{% set d = info.model.decision_tree %}
+<div class="kartu">
+  <h2>Metode yang Direkomendasikan: Random Forest</h2>
+  <ul>
+    <li>Accuracy: Random Forest {{ '%.1f'|format(r.accuracy*100) }}%, Decision Tree {{ '%.1f'|format(d.accuracy*100) }}%.</li>
+    <li>Air tidak layak yang keliru dinyatakan layak (FP): Random Forest {{ r.confusion_matrix[0][1] }}, Decision Tree {{ d.confusion_matrix[0][1] }}. Kesalahan ini paling berisiko untuk air minum.</li>
+    <li>Kelemahannya: recall Random Forest {{ '%.1f'|format(r.recall*100) }}% (Decision Tree {{ '%.1f'|format(d.recall*100) }}%) dan F1-score {{ '%.3f'|format(r.f1) }} (Decision Tree {{ '%.3f'|format(d.f1) }}).</li>
+  </ul>
+  <p class="catatan">Rekomendasi ini mengutamakan keamanan dan berlaku untuk data uji saat ini. Jika model dilatih ulang, periksa kembali kesimpulannya.</p>
+</div>
+<div class="kartu">
+  <div class="baris"><h2>Tingkat Pengaruh Parameter (Feature Importance)</h2><small>Random Forest</small></div>
+  <div class="penting">
+    {% for label, v, lebar in penting %}
+    <div><div class="baris"><span>{{ '%02d'|format(loop.index) }}. {{ label }}</span><b>{{ '%.1f'|format(v * 100) }}%</b></div>
+      <div class="rel"><i style="width: {{ lebar }}%"></i></div></div>
+    {% endfor %}
+  </div>
+</div>
+<div class="kartu">
+  <div class="baris"><h2>Standar Acuan Batas Baku Mutu (9 Parameter)</h2><small>Informasi pendukung, tidak dipakai model</small></div>
+  <div class="gulir"><table class="standar">
+    <tr><th>No</th><th>Parameter</th><th>Satuan</th><th>Batas Aman</th><th>Kategori</th><th>Rujukan Regulasi</th></tr>
+    {% for s in standar %}
+    <tr><td>{{ '%02d'|format(loop.index) }}</td><td><b>{{ s[0] }}</b></td><td>{{ s[1] }}</td><td><span class="lencana">{{ s[2] }}</span></td><td>{{ s[3] }}</td><td>{{ s[4] }}</td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+<footer>Sistem Klasifikasi Kualitas Air © 2026</footer>
+{% endblock %}

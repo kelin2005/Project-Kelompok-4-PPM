@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block judul %}Input Parameter{% endblock %}
+{% block isi %}
+<h1>Input Parameter Kualitas Air</h1>
+<p>Masukkan 9 nilai indikator fisik dan kimia air untuk pengujian kelayakan.</p>
+{% if salah %}<div class="peringatan" role="alert">Periksa kembali {{ salah|length }} isian yang ditandai.</div>{% endif %}
+<form method="post" action="{{ url_for('klasifikasi') }}" novalidate>
+  <div class="kisi">
+    {% for p in parameter %}
+    <div class="kartu isian {% if p.kolom in salah %}salah{% endif %}">
+      <div class="baris"><label for="{{ p.kolom }}">{{ p.label }}</label><small>{{ p.petunjuk }}</small></div>
+      <div class="kotak">
+        <input id="{{ p.kolom }}" name="{{ p.kolom }}" inputmode="decimal" autocomplete="off" required
+               value="{{ isian.get(p.kolom, '') }}" placeholder="cth. {{ p.contoh }}">
+        <span>{{ p.satuan }}</span>
+      </div>
+      {% if p.kolom in salah %}<em>{{ salah[p.kolom] }}</em>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="aksi">
+    <a class="reset" href="{{ url_for('reset') }}">Reset</a>
+    <button type="submit">[ KLASIFIKASI ] →</button>
+  </div>
+</form>
+{% endblock %}
