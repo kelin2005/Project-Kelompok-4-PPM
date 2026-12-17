@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{% endblock %} | Sistem Klasifikasi Kualitas Air</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="merek" href="{{ url_for('beranda') }}">
+      <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2C10 2 3 10 3 14a7 6.5 0 0 0 14 0C17 10 10 2 10 2Z" fill="none" stroke="#005f96" stroke-width="2.2"/></svg>
+      Sistem Klasifikasi Kualitas Air
+    </a>
+    <nav>
+      {% for id, url, teks in [('input','beranda','Input Parameter'), ('hasil','hasil','Hasil Klasifikasi'), ('informasi','informasi','Informasi Hasil')] %}
+      <a href="{{ url_for(url) }}" {% if aktif == id %}class="aktif" aria-current="page"{% endif %}>{{ teks }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main class="{% block lebar %}{% endblock %}">{% block isi %}{% endblock %}</main>
+</body>
+</html>

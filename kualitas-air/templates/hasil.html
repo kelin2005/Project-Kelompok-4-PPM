@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block judul %}Hasil Klasifikasi{% endblock %}
+{% block lebar %}sempit{% endblock %}
+{% block isi %}
+{% if not h %}
+  <h1>Hasil Klasifikasi</h1>
+  <div class="kartu"><p>Belum ada hasil. Isi 9 parameter terlebih dahulu.</p>
+  <a class="tombol biru" href="{{ url_for('beranda') }}">Input Parameter →</a></div>
+{% else %}
+  {% set akhir = h.prediksi.random_forest %}
+  <div class="baris garis">
+    <div><h1>Hasil Klasifikasi</h1><p>Prediksi kelayakan air minum dari parameter sampel.</p></div>
+    <div class="status"><span class="{{ 'pilih' if akhir }}">Layak</span><span class="{{ 'pilih' if not akhir }}">Tidak Layak</span></div>
+  </div>
+  <section class="utama {{ 'layak' if akhir else 'tidak' }}">
+    <small>HASIL KLASIFIKASI AKHIR</small>
+    <h2><i>{{ '✓' if akhir else '✕' }}</i> {{ 'LAYAK MINUM' if akhir else 'TIDAK LAYAK MINUM' }}</h2>
+    {% if h.prediksi.decision_tree == akhir %}
+      <p>Kedua model sepakat: sampel diprediksi {{ 'layak' if akhir else 'tidak layak' }} minum.</p>
+    {% else %}
+      <p><b>Kedua model berbeda pendapat.</b> Hasil akhir mengikuti Random Forest (model utama).</p>
+    {% endif %}
+  </section>
+  <div class="dua">
+    {% for n in ['decision_tree', 'random_forest'] %}
+    <div class="kartu baris">
+      <div><b>{{ nama[n] }}</b><small class="blok">{{ 'Prediksi Model Tunggal' if n == 'decision_tree' else 'Prediksi Ensemble' }}</small></div>
+      <span class="lencana {{ '' if h.prediksi[n] else 'merah' }}">{{ 'Layak Minum' if h.prediksi[n] else 'Tidak Layak' }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="kartu">
+    <b>Mengapa Decision Tree memprediksi {{ 'layak' if h.prediksi.decision_tree else 'tidak layak' }}?</b>
+    <p>Sampel mengikuti satu jalur pohon dengan syarat berikut:</p>
+    <ul>{% for a in alasan.aturan %}<li>{{ a }}</li>{% endfor %}</ul>
+  </div>
+  <div class="kartu">
+    <b>Mengapa Random Forest memprediksi {{ 'layak' if h.prediksi.random_forest else 'tidak layak' }}?</b>
+    <p>Dukungan pohon untuk "layak": {{ '%.1f'|format(alasan.persen) }}%, untuk "tidak layak": {{ '%.1f'|format(100 - alasan.persen) }}%.</p>
+    <p>Empat parameter paling berpengaruh pada sampel ini:</p>
+    <ul>{% for label, v in alasan.kontribusi %}<li>{{ label }}: mendorong ke <b>{{ 'layak' if v > 0 else 'tidak layak' }}</b> ({{ '%+.1f'|format(v) }} poin)</li>{% endfor %}</ul>
+  </div>
+  <p class="catatan">Penjelasan ini menggambarkan pola yang dipelajari model dari dataset, bukan bukti sebab-akibat atau batas aman kesehatan.</p>
+  {% if di_luar %}
+  <div class="peringatan">Nilai berikut di luar rentang data latih, sehingga prediksi kurang dapat dipercaya: {{ di_luar|join('; ') }}.</div>
+  {% endif %}
+  <div class="kartu">
+    <div class="baris garis"><b>Ringkasan 9 Parameter Uji</b><small>Nilai Input Terukur</small></div>
+    <div class="ringkas">
+      {% for p in parameter %}
+      <div><small>{{ loop.index }}. {{ p.label }}</small><b>{{ h.nilai[p.kolom] }}</b> <small>{{ p.satuan }}</small></div>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="catatan">Hasil ini prediksi model machine learning, bukan uji laboratorium. Jangan dipakai sebagai satu-satunya dasar untuk meminum air.</p>
+  <div class="baris">
+    <a class="tombol" href="{{ url_for('beranda') }}">↺ Input Baru / Uji Kembali</a>
+    <a class="tombol biru" href="{{ url_for('informasi') }}">Lihat Informasi Hasil →</a>
+  </div>
+{% endif %}
+{% endblock %}

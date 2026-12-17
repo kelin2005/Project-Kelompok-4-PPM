@@ -1,0 +1,253 @@
+{
+  "tanggal_training": "2026-12-14T08:36:52",
+  "sklearn": "1.9.1",
+  "fitur": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "n_data": 3276,
+  "n_bersih": 2011,
+  "n_latih": 1608,
+  "n_latih_seimbang": 1920,
+  "n_uji": 403,
+  "akurasi_baseline": 0.5955334987593052,
+  "rentang": {
+    "ph": [
+      0.2274990502021987,
+      13.999999999999998
+    ],
+    "Hardness": [
+      73.4922336890611,
+      317.33812405558257
+    ],
+    "Solids": [
+      320.942611274359,
+      56488.67241273919
+    ],
+    "Chloramines": [
+      1.3908709048851806,
+      13.127000000000002
+    ],
+    "Sulfate": [
+      129.00000000000003,
+      481.0306423059972
+    ],
+    "Conductivity": [
+      201.6197367551575,
+      753.3426195583046
+    ],
+    "Organic_carbon": [
+      2.1999999999999886,
+      27.00670661116601
+    ],
+    "Trihalomethanes": [
+      8.577012932983806,
+      124.0
+    ],
+    "Turbidity": [
+      1.45,
+      6.494748555990993
+    ]
+  },
+  "model": {
+    "decision_tree": {
+      "accuracy": 0.6129032258064516,
+      "precision": 0.5170731707317073,
+      "recall": 0.6503067484662577,
+      "f1": 0.5760869565217391,
+      "confusion_matrix": [
+        [
+          141,
+          99
+        ],
+        [
+          57,
+          106
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.6799007444168734,
+      "precision": 0.6089743589743589,
+      "recall": 0.5828220858895705,
+      "f1": 0.5956112852664577,
+      "confusion_matrix": [
+        [
+          179,
+          61
+        ],
+        [
+          68,
+          95
+        ]
+      ]
+    }
+  },
+  "model_awal": {
+    "decision_tree": {
+      "accuracy": 0.607940446650124,
+      "precision": 0.5118483412322274,
+      "recall": 0.6625766871165644,
+      "f1": 0.5775401069518716,
+      "confusion_matrix": [
+        [
+          137,
+          103
+        ],
+        [
+          55,
+          108
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.6923076923076923,
+      "precision": 0.6638655462184874,
+      "recall": 0.48466257668711654,
+      "f1": 0.5602836879432624,
+      "confusion_matrix": [
+        [
+          200,
+          40
+        ],
+        [
+          84,
+          79
+        ]
+      ]
+    }
+  },
+  "parameter_terbaik": {
+    "decision_tree": {
+      "max_depth": 10,
+      "min_samples_leaf": 5
+    },
+    "random_forest": {
+      "max_depth": 10,
+      "max_features": 5,
+      "min_samples_leaf": 5,
+      "n_estimators": 100
+    }
+  },
+  "tuning": {
+    "skor": "f1 kelas layak, 5-fold CV pada data latih",
+    "hasil": {
+      "decision_tree": [
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 5
+          },
+          "f1_cv": 0.5374293116858804,
+          "std": 0.022238570029592147
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1
+          },
+          "f1_cv": 0.5367986786605579,
+          "std": 0.018006261664809953
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 1
+          },
+          "f1_cv": 0.5143358837680878,
+          "std": 0.01910513225477371
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 20
+          },
+          "f1_cv": 0.5089453986354641,
+          "std": 0.04729657281860796
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 20
+          },
+          "f1_cv": 0.5082851322862318,
+          "std": 0.04655968729790658
+        }
+      ],
+      "random_forest": [
+        {
+          "params": {
+            "max_depth": 10,
+            "max_features": 5,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "f1_cv": 0.526882631286235,
+          "std": 0.030328147162323196
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "max_features": 5,
+            "min_samples_leaf": 5,
+            "n_estimators": 300
+          },
+          "f1_cv": 0.5249540154501491,
+          "std": 0.034548686944607464
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "max_features": 5,
+            "min_samples_leaf": 1,
+            "n_estimators": 300
+          },
+          "f1_cv": 0.5236277825051056,
+          "std": 0.035035999870501364
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "max_features": 3,
+            "min_samples_leaf": 1,
+            "n_estimators": 300
+          },
+          "f1_cv": 0.5225576089310063,
+          "std": 0.03505285763835507
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "max_features": 3,
+            "min_samples_leaf": 5,
+            "n_estimators": 100
+          },
+          "f1_cv": 0.5212349553717325,
+          "std": 0.021839459922181816
+        }
+      ]
+    },
+    "n_kombinasi": {
+      "decision_tree": 20,
+      "random_forest": 54
+    }
+  },
+  "importance": {
+    "Sulfate": 0.2056856818644775,
+    "ph": 0.17024702738147768,
+    "Chloramines": 0.1229221146026328,
+    "Solids": 0.1219865971131862,
+    "Hardness": 0.11009637953755402,
+    "Organic_carbon": 0.07074462177103316,
+    "Conductivity": 0.06906325648087437,
+    "Trihalomethanes": 0.06892361418866644,
+    "Turbidity": 0.06033070706009776
+  }
+}
